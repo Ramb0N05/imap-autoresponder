@@ -1,0 +1,10 @@
+# Local configuration containing credentials
+config.toml
+
+# Runtime state created by the script
+db/
+logs/
+
+# Python
+__pycache__/
+*.pyc

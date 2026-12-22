@@ -1,0 +1,85 @@
+# IMAP autoresponder configuration
+# Copy this file to config.toml (same folder as the script) and fill in
+# your values.
+
+[general]
+# true = evaluate mails and log decisions, but never send anything.
+# Use for the first test run, then set to false.
+dry_run = true
+
+[mailbox]
+# The monitored mailbox. SMTP uses the same credentials.
+address = "user@example.com"
+password = "CHANGE_ME"
+
+[distribution_list]
+# The distribution list / group alias address. If it appears in To or Cc of
+# an incoming mail, the reply is sent From this address instead of the
+# mailbox address. Set this to "" (empty string) if you do not use one.
+address = "list@example.com"
+
+[imap]
+# Incoming mail server of your provider: port 993 with SSL, or port 143
+# with use_ssl = false (STARTTLS is used then).
+host = "imap.example.com"
+port = 993
+use_ssl = true
+folder = "INBOX"
+
+[smtp]
+# Outgoing mail server of your provider: port 587 with STARTTLS
+# (use_ssl = false), or port 465 with implicit SSL (use_ssl = true).
+host = "smtp.example.com"
+port = 587
+use_ssl = false
+
+[reply]
+# Display names for the From header, depending on the incoming mail
+display_name_mailbox = "Your Company"
+display_name_list = "Your Company"
+# {subject} is replaced with the subject of the incoming mail
+subject_template = "Re: {subject}"
+# Plain text body of the automatic reply. Replace the bracketed placeholders.
+body = """Dear Sir or Madam,
+
+thank you for your email.
+
+Our office is only partially staffed from [START DATE] to [END DATE]. Your message has been received and will be answered as soon as possible.
+
+In urgent cases you can reach us by phone at [PHONE NUMBER].
+
+Kind regards,
+Your Team
+"""
+
+# Optional signature appended to every automatic reply.
+#
+# signature_text: plain text signature, appended to the plain text body
+# with one blank line in between. Leave empty to disable.
+signature_text = ""
+# signature_html_file: path to an HTML file (fragment or full document)
+# used as the HTML signature. Relative paths are resolved against the
+# folder of this config file, e.g. "signature.html".
+# When set, the reply is sent as multipart/alternative:
+# the plain text part contains body (+ signature_text), the HTML part
+# contains the body as simple <p> paragraphs plus the file content as-is.
+# Styles must be inline (<p style="...">), <style> blocks are stripped
+# by most mail clients.
+signature_html_file = ""
+
+[schedule]
+# ISO datetimes in the timezone configured below.
+# Outside this window the script exits immediately without touching the mailbox.
+datetime_start = "2027-07-01T00:00:00"
+datetime_end = "2027-07-31T12:00:00"
+timezone = "Europe/Berlin"
+
+[limits]
+# One automatic reply per sender within this window (in hours)
+block_hours = 12.0
+# Mails older than this are ignored (minutes). Must be clearly larger than
+# the cron interval; covers retries after temporary failures.
+mail_age_minutes = 120
+# Optional: exact sender addresses / sender domains that never get a reply
+suppressed_senders = []
+suppressed_domains = []
